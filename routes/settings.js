@@ -18,7 +18,7 @@ router.get('/', auth, async (req, res) => {
     res.json(settings);
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
 
@@ -51,7 +51,7 @@ router.post('/', auth, async (req, res) => {
     res.json(settings);
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
 

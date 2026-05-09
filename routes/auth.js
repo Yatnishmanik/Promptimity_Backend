@@ -11,6 +11,8 @@ const History = require('../models/History');
 const Tab = require('../models/Tab');
 const Prompt = require('../models/Prompt');
 const Settings = require('../models/Settings');
+const { forgotPassword, resetPassword } = require('../controllers/auth');
+const { authLimiter } = require('../middleware/rateLimiter');
 
 // @route   GET api/auth/check-username
 // @desc    Check if username exists
@@ -29,7 +31,7 @@ router.get('/check-username', async (req, res) => {
     return res.json({ exists: false });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
 
@@ -100,7 +102,7 @@ router.post('/signup', async (req, res) => {
     );
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
 
@@ -148,7 +150,7 @@ router.post('/login', async (req, res) => {
     );
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
 
@@ -161,7 +163,7 @@ router.get('/me', auth, async (req, res) => {
     res.json(user);
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
 
@@ -187,7 +189,7 @@ router.delete('/me', auth, async (req, res) => {
     res.json({ msg: 'User account and all associated data deleted' });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
 
@@ -219,7 +221,7 @@ router.put('/profile', auth, async (req, res) => {
     res.json(user);
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
 
@@ -310,8 +312,18 @@ router.post('/google', async (req, res) => {
     );
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
+
+// @route   POST api/auth/forgot-password
+// @desc    Send password reset email
+// @access  Public
+router.post('/forgot-password', authLimiter, forgotPassword);
+
+// @route   POST api/auth/reset-password/:token
+// @desc    Reset password using token
+// @access  Public
+router.post('/reset-password/:token', authLimiter, resetPassword);
 
 module.exports = router;

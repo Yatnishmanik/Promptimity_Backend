@@ -37,6 +37,12 @@ const UserSchema = new mongoose.Schema({
     type: String,
     default: 'gpt-4-turbo'
   },
+  resetPasswordToken: {
+    type: String
+  },
+  resetPasswordExpire: {
+    type: Date
+  },
   date: {
     type: Date,
     default: Date.now

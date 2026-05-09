@@ -15,7 +15,7 @@ router.get('/', auth, async (req, res) => {
     res.json(tabs);
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
 
@@ -37,7 +37,7 @@ router.post('/', auth, async (req, res) => {
     res.json(tab);
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
 
@@ -71,7 +71,7 @@ router.put('/:id', auth, async (req, res) => {
     res.json(tab);
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
 
@@ -99,7 +99,7 @@ router.delete('/:id', auth, async (req, res) => {
     res.json({ msg: 'Tab removed' });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    res.status(500).json({ msg: 'Server Error', error: err.message });
   }
 });
 
